@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass: Kitab Ar-Ruh (Full Content)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* Typography System */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&family=Amiri:wght@400;700&display=swap');
+
+        :root {
+            --color-primary: #1e3a8a; /* Sapphire Blue */
+            --color-secondary: #fdf6e3; /* Parchment Paper */
+            --color-accent: #b45309; /* Bronze */
+            --color-text: #334155;
+            --color-sidebar: #0f172a;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8fafc;
+            color: var(--color-text);
+        }
+
+        h1, h2, h3, .heading-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.4;
+        }
+
+        /* Sidebar Styling */
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .nav-item {
+            position: relative;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-left-color: var(--color-accent);
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding-left: 1.25rem; /* Slight slide effect */
+        }
+
+        /* Card & Content Styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .quote-box {
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Interactive Quiz Styling */
+        .option-card {
+            transition: all 0.2s;
+        }
+        .option-card:hover:not(.disabled) {
+            border-color: var(--color-primary);
+            background-color: #eff6ff;
+        }
+        .option-card.selected-correct {
+            background-color: #d1fae5;
+            border-color: #059669;
+            color: #064e3b;
+        }
+        .option-card.selected-wrong {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+        .option-card.correct-answer {
+            background-color: #d1fae5;
+            border-color: #059669;
+            font-weight: bold;
+        }
+
+        /* Animations */
+        .slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-72 sidebar-gradient text-slate-300 flex flex-col fixed md:relative z-30 h-full transform -translate-x-full md:translate-x-0 transition-transform duration-300 shadow-2xl">
+        <!-- Header -->
+        <div class="p-8 text-center border-b border-slate-700/50 relative">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-800 border-2 border-amber-600 mb-4 shadow-lg shadow-amber-900/20">
+                <span class="heading-font text-xl text-amber-500 font-bold">AR</span>
+            </div>
+            <h1 class="heading-font text-lg text-white tracking-widest uppercase">Kitab Ar-Ruh</h1>
+            <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-wider">Masterclass Eskatologi</p>
+            
+            <button onclick="toggleSidebar()" class="md:hidden absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Menu -->
+        <nav class="flex-1 overflow-y-auto py-6 px-3 space-y-1 custom-scrollbar">
+            <div class="px-4 mb-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Kurikulum</div>
+            
+            <button onclick="navTo('intro')" id="btn-intro" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm active">
+                <i class="fas fa-scroll w-5 text-center"></i> <span>Pengantar & Metodologi</span>
+            </button>
+            <button onclick="navTo('bio')" id="btn-bio" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
+                <i class="fas fa-user-graduate w-5 text-center"></i> <span>Profil Penulis</span>
+            </button>
+
+            <div class="mt-8 mb-2 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Materi Inti</div>
+            
+            <button onclick="navTo('modul1')" id="btn-modul1" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
+                <i class="fas fa-exchange-alt w-5 text-center"></i> <span>Modul 1: Interaksi</span>
+            </button>
+            <button onclick="navTo('modul2')" id="btn-modul2" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
+                <i class="fas fa-moon w-5 text-center"></i> <span>Modul 2: Alam Mimpi</span>
+            </button>
+            <button onclick="navTo('modul3')" id="btn-modul3" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
+                <i class="fas fa-dungeon w-5 text-center"></i> <span>Modul 3: Barzakh</span>
+            </button>
+            <button onclick="navTo('modul4')" id="btn-modul4" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
+                <i class="fas fa-hand-holding-heart w-5 text-center"></i> <span>Modul 4: Hadiah Pahala</span>
+            </button>
+            <button onclick="navTo('modul5')" id="btn-modul5" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
+                <i class="fas fa-fingerprint w-5 text-center"></i> <span>Modul 5: Ontologi Ruh</span>
+            </button>
+
+            <div class="mt-8 mb-2 px-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Evaluasi</div>
+            
+            <button onclick="navTo('quiz')" id="btn-quiz" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm bg-gradient-to-r from-amber-900/20 to-transparent border border-amber-900/30">
+                <i class="fas fa-certificate w-5 text-center text-amber-500"></i> <span class="text-amber-100">Ujian Akhir (50 Soal)</span>
+            </button>
+        </nav>
+
+        <!-- Footer Info -->
+        <div class="bg-slate-900/50 p-6 border-t border-slate-700/50">
+            <!-- Progress -->
+            <div class="mb-6">
+                <div class="flex justify-between text-xs mb-2">
+                    <span class="text-slate-400 font-bold uppercase tracking-wider">Progress Membaca</span>
+                    <span id="progress-text" class="text-amber-500 font-bold">0%</span>
+                </div>
+                <div class="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-amber-500 w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- Developer -->
+            <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity">
+                <div class="w-8 h-8 rounded bg-slate-700 flex items-center justify-center text-slate-400">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="text-[10px] leading-tight text-slate-400">
+                    <div class="font-bold text-slate-200">Eka Rahmat Hidayat, M.Si</div>
+                    <div class="mt-0.5"><i class="fab fa-whatsapp text-amber-600 mr-1"></i> 0857-10000-292</div>
+                    <div class="mt-0.5"><i class="fab fa-instagram text-amber-600 mr-1"></i> @ngopi.hijrah</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MOBILE HEADER -->
+    <div class="md:hidden fixed top-0 left-0 right-0 h-16 bg-slate-900 z-20 flex items-center justify-between px-4 shadow-lg">
+        <div class="flex items-center gap-2">
+            <span class="text-amber-500 font-bold heading-font text-lg">AR</span>
+            <span class="text-white text-sm tracking-widest uppercase">Kitab Ar-Ruh</span>
+        </div>
+        <button onclick="toggleSidebar()" class="text-slate-300 hover:text-white p-2">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-20 hidden md:hidden backdrop-blur-sm transition-opacity"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto bg-slate-50 p-4 md:p-8 mt-16 md:mt-0 relative w-full">
+        <div id="content-area" class="max-w-5xl mx-auto pb-20">
+            <!-- Content Injected via JS -->
+        </div>
+    </main>
+
+<script>
+    // --- DATABASE KONTEN LENGKAP ---
+    
+    // 1. INTRO & BIO
+    const textModules = [
+        {
+            id: 'intro',
+            title: 'Pengantar & Metodologi',
+            content: `
+                <div class="text-center mb-12 slide-up">
+                    <span class="text-amber-600 font-bold text-xs tracking-[0.3em] uppercase mb-3 block">Analisis Riset</span>
+                    <h2 class="text-4xl md:text-5xl heading-font text-slate-800 mb-6">Kitab Ar-Ruh</h2>
+                    <p class="text-lg text-slate-600 font-light max-w-2xl mx-auto leading-relaxed">
+                        Laporan riset ini disusun sebagai dokumen komprehensif yang membedah magnum opus eskatologi Islam, karya Syamsuddin Muhammad bin Abi Bakr bin Ayyub al-Zur'i (Ibn Qayyim al-Jawziyya).
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 slide-up" style="animation-delay: 0.1s">
+                    <div class="glass-card p-8 rounded-xl border-t-4 border-t-blue-800">
+                        <h3 class="heading-font text-xl text-blue-900 mb-4 flex items-center gap-2">
+                            <i class="fas fa-scroll"></i> Pengantar Eksekutif
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Tujuan utama dokumen ini adalah untuk mentransformasikan teks teologis klasik yang padat dan kompleks menjadi skema pembelajaran modern berbasis Learning Management System (LMS). Pendekatan ini tidak hanya menyajikan konten, tetapi juga merestrukturisasi pedagogi penyampaian materi agar sesuai dengan kognisi pembelajar kontemporer tanpa mereduksi kedalaman substansi aslinya.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Analisis ini didasarkan pada artefak primer berupa manuskrip cetak bahasa Arab dan terjemahan bahasa Indonesia. Dokumen ini mengadopsi perspektif teologis-akademis, menempatkan Ibn Qayyim sebagai kritikus rasional yang menjembatani teks wahyu (naql) dengan logika (aql) dan pengalaman spiritual (dzauq).
+                        </p>
+                    </div>
+                    
+                    <div class="glass-card p-8 rounded-xl border-t-4 border-t-amber-600 quote-box">
+                        <h3 class="heading-font text-xl text-amber-800 mb-4">Struktur Pembelajaran</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Laporan ini dirancang untuk kurikulum pendidikan tinggi. Setiap segmen dipecah menjadi unit pembelajaran yang dilengkapi dengan:
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li><i class="fas fa-check text-amber-500 mr-2"></i> Kutipan Verbatim (Arab & Terjemah)</li>
+                            <li><i class="fas fa-check text-amber-500 mr-2"></i> Dalil Pendukung (Qur'an & Hadis)</li>
+                            <li><i class="fas fa-check text-amber-500 mr-2"></i> Pengayaan Interdisipliner (Sains Modern)</li>
+                        </ul>
+                    </div>
+                </div>
+            `
+        },
+        {
+            id: 'bio',
+            title: 'Profil Penulis',
+            content: `
+                <div class="glass-card p-8 rounded-xl mb-8 slide-up">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center text-amber-500 text-3xl font-serif shadow-xl border-4 border-slate-100 shrink-0">
+                            IQ
+                        </div>
+                        <div>
+                            <h2 class="heading-font text-3xl text-slate-800 mb-2">Ibn Qayyim al-Jawziyya</h2>
+                            <p class="text-slate-500 uppercase tracking-widest text-xs font-bold">691 H - 751 H (Damaskus)</p>
+                            <p class="text-slate-600 mt-4 leading-relaxed">
+                                Figur sentral dalam madzhab Hanbali abad ke-8 H. Murid utama Syaikhul Islam Ibn Taymiyyah yang mendedikasikan hidupnya untuk pemurnian akidah dan revitalisasi spiritualitas Islam berbasis Sunnah.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 slide-up" style="animation-delay: 0.1s">
+                    <div class="glass-card p-6 rounded-xl border-l-4 border-l-slate-800">
+                        <h4 class="font-bold text-slate-800 mb-4 border-b pb-2">Timeline Kehidupan</h4>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li class="flex gap-3">
+                                <span class="font-bold text-slate-800 w-24 shrink-0">691 H / 1292 M</span>
+                                <span>Lahir di Damaskus. Ayahnya pengurus (Qayyim) Madrasah al-Jawziyya.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="font-bold text-slate-800 w-24 shrink-0">712 H / 1312 M</span>
+                                <span>Bertemu Ibn Taymiyyah. Titik balik intelektual menjadi murid utama.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="font-bold text-slate-800 w-24 shrink-0">726 H / 1326 M</span>
+                                <span>Dipenjara di Benteng Damaskus bersama Ibn Taymiyyah (Mihnah).</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="font-bold text-slate-800 w-24 shrink-0">730-750 H</span>
+                                <span>Masa produktif menulis (Kitab Ar-Ruh, Zad al-Ma'ad, dll).</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="font-bold text-slate-800 w-24 shrink-0">751 H / 1350 M</span>
+                                <span>Wafat di Damaskus, disalatkan ribuan pelayat di Masjid Umayyah.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl border-l-4 border-l-amber-600">
+                            <h4 class="font-bold text-slate-800 mb-2">Guru & Karya</h4>
+                            <div class="text-sm text-slate-600 space-y-2">
+                                <p><strong>Guru Utama:</strong> Ibn Taymiyyah, Al-Shihab an-Nabulsi (Mimpi), Al-Qadi Taqi al-Din (Ushul), Ismail bin Muhammad (Bahasa).</p>
+                                <p><strong>Karya Monumental:</strong> Zad al-Ma'ad (Sirah), Madarij al-Salikin (Tasawuf), I'lam al-Muwaqqi'in (Hukum), Ad-Da' wa ad-Dawa' (Psikologi).</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl bg-amber-50 border border-amber-100">
+                            <h4 class="font-bold text-amber-900 mb-2">Testimoni</h4>
+                            <p class="italic text-sm text-amber-800">"Beliau tidak henti-hentinya dalam kesibukan ilmu. Tidak ada yang lebih dicintai hati orang-orang di zaman ini melebihi beliau." — Ibn Katsir</p>
+                        </div>
+                    </div>
+                </div>
+            `
+        }
+    ];
+
+    // 2. MODUL MATERI (LENGKAP & REVISI)
+    const courseData = [
+        {
+            id: 'modul1',
+            title: 'Kesadaran & Interaksi',
+            topic: 'Masalah 1 & 2: Pendengaran Mayit & Saling Ziarah',
+            resume: [
+                "**Bukan Ketiadaan:** Ibn Qayyim membuka diskursus dengan tesis ontologis bahwa kematian bukanlah *'adam* (ketiadaan mutlak), melainkan *intiqal* (perpindahan) dari alam dunia yang fana menuju alam barzakh yang lebih kekal.",
+                "**Kesadaran Perseptif:** Mayit memiliki kemampuan *idrak* (persepsi) yang aktif. Mereka mendengar derap langkah kaki pengantar jenazah yang meninggalkan kuburan, sebagaimana ditegaskan dalam hadis sahih.",
+                "**Respons Salam:** Mayit mampu mendengar dan menjawab salam dari orang hidup yang menziarahinya. Jawaban ini bersifat hakiki (real), meskipun tidak terdengar oleh telinga fisik manusia dunia karena perbedaan dimensi frekuensi.",
+                "**Mekanisme Tajarrud:** Persepsi ruh menjadi lebih tajam setelah *tajarrud* (terlepas) dari hijab fisik tubuh yang kasar, memungkinkan penglihatan dan pendengaran yang lebih luas dibandingkan saat hidup.",
+                "**Definisi 'Zair':** Penggunaan istilah *'Zair'* (peziarah) dalam syariat secara linguistik meniscayakan adanya kesadaran pihak yang dikunjungi (*Mazur*). Jika mayit seperti benda mati, maka istilah ziarah menjadi cacat logika.",
+                "**Validitas Talqin:** Praktik ulama Salaf (termasuk penduduk Syam) yang melakukan *talqin* (membimbing kalimat tauhid) kepada mayit pasca-penguburan adalah bukti empiris bahwa objek yang disapa memiliki kesadaran untuk mendengar instruksi.",
+                "**Klasifikasi Ruh:** Ruh terbagi menjadi dua kelompok besar: *Al-Arwah Al-Muna'amah* (ruh yang diberi nikmat) dan *Al-Arwah Al-Mu'adzabah* (ruh yang disiksa).",
+                "**Kebebasan Ruh Nikmat:** Ruh yang mendapat nikmat bersifat *Mursalah* (dilepaskan), sehingga mereka memiliki kebebasan untuk saling berkunjung, bertemu, dan bercengkerama di alam malakut.",
+                "**Keterbatasan Ruh Siksa:** Ruh yang disiksa bersifat *Mahbusah* (tertawan), disibukkan oleh azab yang menimpanya sehingga tidak memiliki kesempatan untuk berkunjung atau berinteraksi.",
+                "**Waktu Spesifik:** Terdapat atsar yang mengindikasikan bahwa ruh memiliki 'jadwal' koneksi yang lebih kuat dengan dunia pada hari Jumat, serta sehari sebelum (Kamis sore) dan sesudahnya (Sabtu pagi).",
+                "**Analogi Matahari:** Ibn Qayyim menggunakan analogi matahari untuk menjelaskan posisi ruh. Meski matahari berada tinggi di langit, sinarnya dan panasnya terasa di bumi. Demikian pula ruh di Illiyyin memiliki koneksi instan dengan kuburnya.",
+                "**Hukum Alam Berbeda:** Ketidakmampuan indra manusia mendeteksi respons mayit bukan bukti ketiadaan respons tersebut, melainkan bukti keterbatasan sensorik manusia terhadap hukum fisika barzakh.",
+                "**Dalil Perang Badar:** Rasulullah SAW menyeru mayat tokoh kafir Quraisy di sumur Badar dan menegaskan kepada sahabat: 'Kalian tidak lebih mendengar apa yang kukatakan daripada mereka, hanya saja mereka tidak bisa menjawab'.",
+                "**Konsensus Ulama:** Terdapat *Ijma'* (kesepakatan) di kalangan ulama Salaf mengenai sampainya salam dan doa orang hidup kepada mayit, yang menjadi landasan teologis ziarah kubur.",
+                "**Efek Emosional:** Mayit merasa *istibsyar* (gembira) dan terhibur dengan kedatangan orang yang dicintainya di dunia, serta merasa nyaman dengan kiriman doa yang dipanjatkan.",
+                "**Saling Bertanya:** Ruh-ruh yang baru datang ke alam barzakh akan dikerumuni oleh ruh-ruh lama yang bertanya tentang kabar si Fulan dan si Fulanah yang masih hidup di dunia.",
+                "**Status Amal:** Amal shaleh yang dilakukan di dunia akan menjelma menjadi entitas pendamping setia yang menjaga mayit dari segala sisi di dalam kubur.",
+                "**Penglihatan Ruh:** Ruh memiliki kemampuan melihat orang yang menziarahinya secara jelas, meskipun orang yang menziarahi tidak bisa melihat wujud ruh tersebut.",
+                "**Transformasi Hubungan:** Hubungan emosional seperti cinta dan rindu tidak terputus dengan kematian, melainkan bertransformasi menjadi ikatan spiritual yang lebih murni.",
+                "**Pentingnya Doa:** Syariat ziarah kubur yang menganjurkan mendoakan mayit adalah bukti tak terbantahkan bahwa mayit membutuhkan dan menerima manfaat (intifa') dari doa tersebut."
+            ],
+            quotes: [
+                { arabic: 'وَهَذَا خِطَابٌ لِمَنْ يَسْمَعُ وَيَعْقِلُ، وَلَوْلَا ذَلِكَ لَكَانَ هَذَا الْخِطَابُ بِمَنْزِلَةِ خِطَابِ الْمَعْدُومِ وَالْجَمَادِ', meaning: 'Ini (salam) adalah pembicaraan kepada orang yang mendengar dan berakal. Jika tidak, niscaya ini sama dengan bicara pada benda mati.' },
+                { arabic: 'فَإِنَّ السَّلَامَ عَلَى مَنْ لَا يَشْعُرُ وَلَا يَعْلَمُ بِالْمُسَلِّمِ مُحَالٌ', meaning: 'Sesungguhnya mengucapkan salam kepada orang yang tidak sadar dan tidak mengetahui adalah mustahil.' },
+                { arabic: 'وَلَوْلَا أَنَّهُمْ يَشْعُرُونَ بِهِ لَمَا صَحَّ تَسْمِيَتُهُ زَائِرًا', meaning: 'Seandainya mereka tidak merasakan kehadirannya, niscaya tidak sah penamaannya sebagai peziarah.' },
+                { arabic: 'وَالسَّلَفُ مُجْمِعُونَ عَلَى هَذَا', meaning: 'Para Salaf sepakat akan hal ini, dan atsar telah mutawatir bahwa mayit tahu ziarah orang hidup.' },
+                { arabic: 'الْأَرْوَاحُ الْمُنَعَّمَةُ الْمُرْسَلَةُ... تَتَلَاقَى وَتَتَزَاوُرُ', meaning: 'Ruh yang diberi nikmat dilepaskan... mereka saling bertemu dan saling berkunjung.' }
+            ],
+            dalil: [
+                { source: "QS. An-Najm: 58", text: "لَيْسَ لَهَا مِن دُونِ اللَّهِ كَاشِفَةٌ (Konteks ayat tentang kedekatan hari kiamat dan kesadaran jiwa.)" },
+                { source: "QS. At-Takatsur: 1-2", text: "أَلْهَاكُمُ التَّكَاثُرُ . حَتَّىٰ زُرْتُمُ الْمَقَابِرَ (Telah bermegah-megahan kamu sampai kamu masuk ke dalam kubur.)" },
+                { source: "Hadis Nabi SAW", text: "مَا مِنْ مُسْلِمٍ يَمُرُّ عَلَى قَبْرِ أَخِيهِ كَانَ يَعْرِفُهُ فِي الدُّنْيَا، فَيُسَلِّمُ عَلَيْهِ، إِلَّا رَدَّ اللَّهُ عَلَيْهِ رُوحَهُ حَتَّى يَرُدَّ عَلَيْهِ السَّلَامَ (Tidaklah seorang muslim melewati kuburan saudaranya... lalu mengucapkan salam, kecuali Allah mengembalikan ruhnya hingga ia menjawab salam.)" },
+                { source: "Atsar Ibn Abbas", text: "مَا مِنْ مَيِّتٍ يَمُوتُ إِلَّا وَهُوَ يَعْلَمُ مَا يَكُونُ فِي أَهْلِهِ مِنْ بَعْدِهِ (Amal orang hidup diperlihatkan kepada kerabat yang mati. Jika baik mereka gembira, jika buruk sedih.)" }
+            ],
+            enrichment: {
+                title: "Studi Kesadaran Non-Lokal (Non-Local Consciousness)",
+                content: "Dalam studi Near-Death Experience (NDE) modern (Dr. Sam Parnia), ditemukan fenomena 'lucidity' (kejernihan mental) saat otak flatline. Ini mendukung tesis Ibn Qayyim bahwa kesadaran (ruh) adalah entitas independen yang tidak bergantung sepenuhnya pada organ biologis otak. Ibn Qayyim menyebut ini Tajarrud (pelepasan ruh) yang mempertajam persepsi."
+            }
+        },
+        {
+            id: 'modul2',
+            title: 'Keadaan Ruh & Mimpi',
+            topic: 'Masalah 3 & 4: Pertemuan Ruh Hidup-Mati & Tidur',
+            resume: [
+                "**Interaksi Lintas Alam:** Pertemuan antara ruh orang hidup dan orang mati adalah realitas valid yang terjadi di alam Malakut, difasilitasi melalui mekanisme mimpi.",
+                "**Dua Jenis Kematian:** Ibn Qayyim mengklasifikasikan kematian menjadi dua berdasarkan terminologi Qur'an: *Wafat Kubra* (Kematian fisik permanen) dan *Wafat Sughra* (Tidur).",
+                "**Pelepasan Parsial:** Saat tidur, ruh mengalami pelepasan parsial dari ikatan kasar jasad, memungkinkannya berkelana ke alam ruh namun tetap terhubung melalui 'tali kehidupan' yang halus.",
+                "**Ru'ya Shadiqah:** Mimpi yang benar (*Ru'ya Shadiqah*) adalah perjumpaan ontologis yang nyata antara ruh si pemimpi dengan ruh-ruh lain, bukan sekadar aktivitas neurologis otak.",
+                "**Pasukan Ruh:** Mengutip hadis Nabi, ruh adalah *'Junudun Mujannadah'* (pasukan yang berbaris). Ruh yang memiliki *affinity* (kecocokan frekuensi/sifat) di dunia akan mudah saling mengenal dan bertemu di alam mimpi.",
+                "**Informasi Valid:** Bukti validitas pertemuan ini seringkali berupa informasi gaib yang disampaikan mayit (seperti lokasi harta tersembunyi atau hutang yang belum lunas) yang kemudian terbukti benar di dunia nyata.",
+                "**Validasi Mimpi Salaf:** Kitab ini memuat puluhan riwayat mimpi para ulama Salaf (seperti mimpi bertemu Ibn Taymiyyah atau Imam Malik) yang menjadi data empiris pendukung argumentasi teologis.",
+                "**Penjara Sijjin:** Ruh orang kafir berada dalam penahanan ketat di Sijjin dan disibukkan oleh azab, sehingga mereka tidak memiliki kebebasan untuk mengunjungi mimpi orang hidup.",
+                "**Gangguan Setan:** Tidak semua mimpi bertemu mayit adalah benar. Ada kategori *'Hulum'* (permainan setan) dimana jin menyerupai wujud mayit untuk menipu atau menakuti orang hidup.",
+                "**Kekekalan Ruh:** Ruh tidak mengalami kematian dalam arti *fana* (musnah). Kematian ruh hanyalah *mufaraqah* (perpisahan) dari jasad, sementara substansinya tetap *baqa* (kekal).",
+                "**Penolakan Reinkarnasi:** Ibn Qayyim menolak keras konsep reinkarnasi (*tanasukh al-arwah*). Ruh setelah mati berpindah ke alam barzakh untuk menanti kiamat, bukan kembali ke jasad bayi baru di dunia.",
+                "**Kondisi Tidur Suci:** Ruh orang yang tidur dalam keadaan suci (berwudhu) memiliki potensi untuk naik hingga bersujud di bawah Arsy Allah.",
+                "**Relativitas Waktu:** Konsep waktu di alam mimpi/ruh berbeda signifikan dengan waktu dunia; pengalaman panjang bertahun-tahun bisa terjadi dalam hitungan menit waktu dunia.",
+                "**Simbolisme Mimpi:** Ibn Qayyim juga ahli dalam *ta'bir ru'ya* (tafsir mimpi), menjelaskan bahwa bahasa alam ruh seringkali berbentuk simbol yang perlu diterjemahkan maknanya.",
+                "**Fungsi Tasliyah:** Pertemuan dalam mimpi seringkali berfungsi sebagai *tasliyah* (penghibur) dan penawar rindu bagi keluarga yang ditinggalkan.",
+                "**Kembali ke Jasad:** Jika ajal belum tiba, Allah memerintahkan ruh yang berkelana saat tidur untuk kembali masuk ke jasadnya saat terbangun.",
+                "**Perbedaan Presepsi:** Persepsi dalam mimpi adalah persepsi ruh murni tanpa perantara indra fisik, sehingga seringkali lebih tajam dan jujur.",
+                "**Koneksi Spiritual:** Orang yang memiliki kedekatan spiritual (kesalehan) lebih mudah bertemu dengan ruh orang-orang shaleh yang telah wafat.",
+                "**Batasan Fisik:** Dalam pertemuan mimpi, batasan jarak dan tembok fisik duniawi tidak berlaku, memungkinkan pertemuan lintas benua seketika.",
+                "**Pelajaran Moral:** Mimpi bertemu orang mati seringkali membawa pesan moral atau peringatan dini bagi orang hidup untuk memperbaiki diri."
+            ],
+            quotes: [
+                { arabic: 'الْحَيَّ يَرَى الْمَيِّتَ فِي مَنَامِهِ، فَيَسْتَخْبِرُهُ، وَيُخْبِرُهُ الْمَيِّتُ بِمَا لَا يَعْلَمُهُ الْحَيُّ', meaning: 'Orang hidup melihat mayit dalam tidurnya, lalu bertanya, dan mayit memberitahunya hal yang tidak diketahui orang hidup.' },
+                { arabic: 'وَنَفْسُ النَّائِمِ تَعْرُجُ إِلَى السَّمَاءِ', meaning: 'Dan jiwa orang yang tidur naik ke langit.' },
+                { arabic: 'فَالْمُعَذَّبَةُ فِي شُغْلٍ بِمَا هِيَ فِيهِ مِنَ الْعَذَابِ عَنِ التَّزَاوُرِ', meaning: 'Ruh yang disiksa sibuk dengan siksaan sehingga tidak sempat saling berkunjung.' },
+                { arabic: 'وَاللَّهُ سُبْحَانَهُ جَعَلَ النَّوْمَ وَالْمَوْتَ يَتَشَابَهَانِ', meaning: 'Allah SWT menjadikan tidur dan kematian itu saling menyerupai.' },
+                { arabic: 'تَلْتَقِي أَرْوَاحُ الْأَحْيَاءِ وَالْأَمْوَاتِ كَمَا تَلْتَقِي أَرْوَاحُ الْأَحْيَاءِ', meaning: 'Ruh orang hidup dan mati bertemu sebagaimana bertemunya ruh sesama orang hidup.' }
+            ],
+            dalil: [
+                { source: "QS. Az-Zumar: 42", text: "اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا ۖ فَيُمْسِكُ الَّتِي قَضَىٰ عَلَيْهَا الْمَوْتَ وَيُرْسِلُ الْأُخْرَىٰ إِلَىٰ أَجَلٍ مُّسَمًّى (Allah memegang jiwa (orang) ketika matinya dan (memegang) jiwa (orang) yang belum mati di waktu tidurnya...)" },
+                { source: "QS. Al-An'am: 60", text: "وَهُوَ الَّذِي يَتَوَفَّاكُم بِاللَّيْلِ وَيَعْلَمُ مَا جَرَحْتُم بِالنَّهَارِ (Dan Dialah yang menidurkan kamu di malam hari...)" },
+                { source: "Hadis (Muslim)", text: "الْأَرْوَاحُ جُنُودٌ مُجَنَّدَةٌ فَمَا تَعَارَفَ مِنْهَا ائْتَلَفَ وَمَا تَنَاكَرَ مِنْهَا اخْتَلَفَ (Ruh-ruh itu bagaikan pasukan yang berbaris. Apa yang saling mengenal akan bersatu.)" },
+                { source: "Atsar Ibn Abbas", text: "Bertemulah ruh orang-orang hidup dan ruh orang-orang mati dalam tidur, lalu mereka saling mengenal." }
+            ],
+            enrichment: {
+                title: "Psikologi Jungian vs Metafisika Islam",
+                content: "Carl Jung berbicara 'Collective Unconscious'. Ibn Qayyim melangkah lebih jauh dengan menyatakan mimpi bukan sekadar proyeksi psikologis internal, tetapi interaksi ontologis eksternal di alam Misal. Ini validasi teologis terhadap mimpi pre-kognitif."
+            }
+        },
+        {
+            id: 'modul3',
+            title: 'Lokasi & Hakikat Kubur',
+            topic: 'Masalah 5, 6, 7: Dimensi Barzakh & Azab',
+            resume: [
+                "**Lokasi Illiyyin:** Ruh orang-orang mukmin bertempat di *Illiyyin*, sebuah kedudukan yang tinggi dan mulia di langit, namun tetap memiliki akses ke jasad.",
+                "**Lokasi Sijjin:** Ruh orang-orang kafir dan pendosa ditempatkan di *Sijjin*, lapisan bumi terbawah yang sempit dan menghinakan.",
+                "**Bukan Fisik Tanah:** Kubur dalam konteks akidah adalah Alam Barzakh, bukan sekadar liang tanah fisik ukuran 1x2 meter. Ruh tidak 'diam' di dalam tanah seperti cacing.",
+                "**Konsep Ta'alluq:** Ruh memiliki *Ta'alluq* (koneksi) spesial dengan jasad. Meski ruh di langit, ia merasakan apa yang terjadi pada jasad di bumi secara instan.",
+                "**Lima Fase Koneksi:** Ibn Qayyim merinci 5 tingkatan koneksi ruh-jasad: janin, lahir (dunia), tidur, barzakh, dan kiamat (koneksi paling sempurna).",
+                "**Universalitas Azab:** Azab kubur menimpa ruh dan jasad. Bagi jasad yang hancur (terbakar/dimakan ikan), Allah menghimpun partikel esensialnya untuk merasakan azab.",
+                "**Api Metafisik:** Api di alam kubur adalah api hakiki dari neraka, bukan api kimiawi (oksidasi) dunia, sehingga tidak memancarkan panas yang bisa diukur termometer.",
+                "**Sensor Duniawi:** Ketidaktampakan azab kubur bagi indra manusia adalah bentuk *Rahmat* (agar manusia berani menguburkan jenazah) dan *Ujian Iman* (percaya pada yang gaib).",
+                "**Paradoks Dimensi:** Fenomena dua mayit dikubur berdampingan; satu di taman surga, satu di lubang neraka, namun keduanya tidak saling mempengaruhi suhu atau kondisi.",
+                "**Fitnah Kubur:** Pertanyaan Munkar dan Nakir adalah ujian pertama yang menentukan nasib selanjutnya. Pertanyaan ini diajukan kepada ruh yang dikembalikan ke jasad secara khusus.",
+                "**Cakupan Ujian:** Pendapat terkuat menyatakan pertanyaan kubur berlaku untuk umat ini dan umat terdahulu, serta untuk mukmin dan munafik.",
+                "**Pengecualian Fitnah:** Golongan yang bebas dari pertanyaan kubur adalah para Syuhada, *Murabit* (penjaga perbatasan), dan orang yang wafat hari Jumat (dengan syarat iman).",
+                "**Anak Kecil:** Anak-anak kaum mukminin tidak ditanya dan tidak diazab, melainkan langsung diasuh oleh Nabi Ibrahim AS di alam barzakh.",
+                "**Dhammatul Qabr:** Himpitan kubur adalah hal pasti yang dialami setiap mayit, termasuk orang shaleh seperti Saad bin Muadz. Bagi mukmin itu dekapan kasih sayang bumi, bagi kafir remukan tulang.",
+                "**Interaksi Hewan:** Hewan-hewan ternak mampu mendengar jeritan ahli kubur yang sedang diazab, berbeda dengan manusia dan jin yang 'ditulikan' dari suara tersebut.",
+                "**Sebab Azab:** Beberapa dosa spesifik pemicu azab kubur antara lain: *Namimah* (adu domba), tidak menjaga kebersihan dari air kencing, ghibah, dan melalaikan shalat.",
+                "**Paparan Neraka:** Salah satu bentuk azab adalah ditampakkannya neraka kepada calon penghuninya setiap pagi dan petang, menimbulkan teror psikologis yang dahsyat.",
+                "**Kenikmatan Kubur:** Bagi mukmin, kuburnya diluaskan sejauh mata memandang, diterangi cahaya, dan dibukakan pintu angin yang membawa aroma surga.",
+                "**Kesadaran Jasad:** Jasad di kubur memiliki sisa sensasi (*hiss*) yang memungkinkannya merasakan sakit fisik atau kenyamanan, independen dari kondisi ruh di tempat lain.",
+                "**Bantahan Ateis:** Menjawab keraguan kaum *Zindiq* yang membongkar kubur dan tidak menemukan perubahan fisik, dengan argumen keterbatasan persepsi dimensi."
+            ],
+            quotes: [
+                { arabic: 'أَنَّ النَّارَ الَّتِي فِي الْقَبْرِ... لَيْسَتْ مِنْ نَارِ الدُّنْيَا', meaning: 'Sesungguhnya api di kubur bukan dari api dunia.' },
+                { arabic: 'وَلَوْ مَسَّهَا أَهْلُ الدُّنْيَا لَمْ يُحِسُّوا بِذَلِكَ', meaning: 'Seandainya penduduk dunia menyentuhnya, mereka tidak akan merasakannya (beda dimensi).' },
+                { arabic: 'فَلَهَا بِالْبَدَنِ اتِّصَالٌ وَإِشْرَافٌ', meaning: 'Ruh di Illiyyin tetap punya koneksi dan pengawasan terhadap jasad.' },
+                { arabic: 'بَلْ أَعْجَبُ مِنْ هَذَا أَنَّ الرَّجُلَيْنِ يُدْفَنَانِ... وَهَذَا فِي حُفْرَةٍ مِنْ حُفَرِ النَّارِ... وَذَلِكَ فِي رَوْضَةٍ', meaning: 'Dua orang dikubur berdampingan... satu di lubang neraka, lain di taman surga.' },
+                { arabic: 'وَلَكِنَّ النُّفُوسَ مُولَعَةٌ بِالتَّكْذِيبِ بِمَا لَمْ تُحِطْ بِهِ عِلْمًا', meaning: 'Jiwa-jiwa gemar mendustakan apa yang tidak mereka kuasai ilmunya.' }
+            ],
+            dalil: [
+                { source: "QS. Ghafir: 46", text: "النَّارُ يُعْرَضُونَ عَلَيْهَا غُدُوًّا وَعَشِيًّا ۖ وَيَوْمَ تَقُومُ السَّاعَةُ أَدْخِلُوا آلَ فِرْعَوْنَ أَشَدَّ الْعَذَابِ (Kepada mereka dinampakkan neraka pada pagi dan petang.)" },
+                { source: "QS. Thaha: 124", text: "وَمَنْ أَعْرَضَ عَن ذِكْرِي فَإِنَّ لَهُ مَعِيشَةً ضَنكًا (Siapa berpaling dari peringatan-Ku, maka baginya penghidupan yang sempit (Tafsir: Azab Kubur).)" },
+                { source: "Hadis Tirmidzi", text: "إِنَّمَا الْقَبْرُ رَوْضَةٌ مِنْ رِيَاضِ الْجَنَّةِ أَوْ حُفْرَةٌ مِنْ حُفَرِ النَّارِ (Kuburan itu bisa menjadi taman dari taman-taman surga atau lubang dari lubang-lubang neraka.)" },
+                { source: "Imam Malik", text: "سُبْحَانَ اللَّهِ عَظِيمٌ هَذَا ، هُوَ أَمْرُ غَيْبٍ لَا يُدْرَكُ بِالْأَبْصَارِ (Subhanallah, itu adalah perkara gaib, kita mengimaninya dan tidak mempertanyakannya secara fisik.)" }
+            ],
+            enrichment: {
+                title: "Konsep Dimensi Ekstra dalam Fisika",
+                content: "Fenomena dua orang berdampingan mengalami realitas berbeda paralel dengan konsep Multiverse atau dimensi ekstra dalam Teori Dawai (String Theory). Dimensi berbeda bisa menempati ruang yang sama tanpa saling berinteraksi jika frekuensinya berbeda."
+            }
+        },
+        {
+            id: 'modul4',
+            title: 'Fiqih Hadiah Pahala',
+            topic: 'Masalah 15 & 16: Kiriman Amal untuk Mayit',
+            resume: [
+                "**Prinsip Transfer:** Ibn Qayyim menegaskan validitas transfer pahala; bahwa pahala ibadah *Maliyah* (harta) maupun *Badaniyah* (fisik) dapat sampai kepada mayit jika diniatkan.",
+                "**Aset Spiritual:** Pahala dipandang sebagai 'hak milik' spiritual seorang hamba. Sebagai pemilik, ia memiliki otoritas penuh untuk menghadiahkan (mentransfer) miliknya kepada orang lain.",
+                "**Qiyas Aula:** Menggunakan analogi *Qiyas Aula* (yang lebih utama): Jika ibadah fisik berat seperti Puasa dan Haji sah dihadiahkan (berdasarkan nash), maka ibadah fisik ringan seperti Bacaan Qur'an tentu lebih utama untuk bisa sampai.",
+                "**Koreksi Sejarah:** Menjelaskan evolusi pendapat Imam Ahmad bin Hanbal yang awalnya melarang bacaan di kubur, namun kemudian meralatnya (rujuk) setelah mengetahui atsar valid dari Ibn Umar.",
+                "**Tafsir An-Najm 39:** Ayat *'Manusia hanya memperoleh apa yang diusahakannya'* dimaknai sebagai prinsip Keadilan (seseorang tidak berhak *menuntut* pahala orang lain), bukan larangan *menerima* hadiah (Fadhl/Karunia) dari orang lain.",
+                "**Prioritas Amal:** Sedekah Jariyah dan wakaf dinilai lebih utama daripada hadiah puasa/bacaan, karena manfaat sedekah bersifat transitif (meluas ke orang lain), sedangkan puasa hanya internal.",
+                "**Konsistensi Salaf:** Umat Islam dari masa ke masa konsisten mempraktikkan kirim pahala dan doa, dan tidak ada ulama mu'tabar yang mengingkarinya secara mutlak hingga muncul paham bid'ah.",
+                "**Doa Jenazah:** Esensi shalat jenazah adalah syafaat dan doa orang hidup untuk mayit. Ini adalah bukti paling nyata bahwa amal orang hidup bermanfaat bagi mayit.",
+                "**Hutang Puasa:** Hadis tentang wali yang berpuasa untuk melunasi hutang puasa mayit adalah dalil tekstual yang tak terbantahkan tentang transfer ibadah fisik.",
+                "**Peran Niat:** Kunci sampainya pahala adalah niat yang tulus dari si pengerja amal ('Ya Allah sampaikanlah pahala ini untuk Fulan'). Tanpa niat, transfer tidak terjadi.",
+                "**Larangan Upah:** Praktik menyewa orang untuk membaca Al-Qur'an dengan tarif tertentu adalah haram dan membatalkan pahala, karena ibadah murni tidak boleh diperjualbelikan.",
+                "**Manfaat Doa:** Terdapat Ijma' (kesepakatan) seluruh ulama bahwa istighfar dan doa permohonan ampun dari orang hidup bermanfaat menghapus dosa mayit.",
+                "**Konsep Niabah:** Sahnya pelunasan hutang mayit oleh orang lain (bahkan orang asing) membuktikan berlakunya konsep *Niabah* (penggantian peran) dalam syariat.",
+                "**Salam Doa:** Salam yang diucapkan peziarah adalah bentuk doa keselamatan yang langsung diterima dan dirasakan manfaatnya oleh mayit.",
+                "**Tawasul Amal:** Orang hidup diperbolehkan bertawasul dengan amal salehnya sendiri untuk memohonkan ampunan dan rahmat bagi si mayit.",
+                "**Bukan Jual Beli:** Ibn Qayyim mengkritik keras komersialisasi ibadah (seperti 'jual beli' khataman Quran) yang merusak esensi keikhlasan.",
+                "**Hadiah Terbaik:** Hadiah terbaik yang paling diharapkan mayit adalah doa tulus dari anak shaleh, sedekah jariyah, dan ilmu yang bermanfaat yang ditinggalkannya.",
+                "**Kebanggaan Mayit:** Mayit merasa bangga dan gembira di hadapan ruh-ruh lain ketika menerima kiriman paket pahala dari keluarganya di dunia.",
+                "**Luasnya Rahmat:** Konsep ini menunjukkan luasnya rahmat Allah yang tidak membatasi kebaikan hanya pada amal mayit semasa hidup, tetapi membuka pintu kasih sayang antar sesama mukmin.",
+                "**Solidaritas Mukmin:** Praktik kirim pahala memperkuat ikatan solidaritas dan kasih sayang antara yang masih hidup dan yang telah wafat dalam satu ikatan iman."
+            ],
+            quotes: [
+                { arabic: 'وَأَمَّا قِرَاءَةُ الْقُرْآنِ... فَهَذَا يَصِلُ إِلَيْهِ كَمَا يَصِلُ ثَوَابُ الصَّوْمِ وَالْحَجِّ', meaning: 'Membaca Al-Qur\'an dan menghadiahkannya sampai kepadanya sebagaimana pahala puasa dan haji.' },
+                { arabic: 'وَالدَّلِيلُ عَلَى انْتِفَاعِهِ بِغَيْرِ مَا تَسَبَّبَ فِيهِ: الْقُرْآنُ، وَالسُّنَّةُ، وَالْإِجْمَاعُ', meaning: 'Dalil mayit bermanfaat dari selain usahanya adalah: Qur\'an, Sunnah, dan Ijma\'.' },
+                { arabic: 'فَالْعِتْقُ عَنْهُ وَالصَّدَقَةُ أَفْضَلُ مِنَ الصِّيَامِ عَنْهُ', meaning: 'Memerdekakan budak dan sedekah lebih utama daripada puasa untuknya.' },
+                { arabic: 'أَنَّهُمْ لَمْ يَكُنْ لَهُمْ أَوْقَافٌ عَلَى مَنْ يَقْرَأُ', meaning: 'Salaf tidak populer kirim bacaan karena mereka tidak punya sistem wakaf/upah untuk pembaca.' },
+                { arabic: 'وَالْأَفْضَلُ مَا كَانَ أَنْفَعَ فِي نَفْسِهِ', meaning: 'Yang paling utama dihadiahkan adalah yang paling bermanfaat secara substansi (jariyah).' }
+            ],
+            dalil: [
+                { source: "QS. Al-Hasyr: 10", text: "وَالَّذِينَ جَاءُوا مِن بَعْدِهِمْ يَقُولُونَ رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ (Doa orang datang sesudah mereka: Ya Rabb beri ampun kami dan saudara kami...)" },
+                { source: "QS. An-Najm: 39 (Tafsir)", text: "وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ (Manusia tidak BERHAK menuntut pahala orang lain, tapi tidak dilarang MENERIMA hadiah pahala.)" },
+                { source: "Hadis Muttafaq 'Alaih", text: "يَا رَسُولَ اللَّهِ إِنَّ أُمِّي افْتُلِتَتْ نَفْسُهَا وَلَمْ تُوصِ، وَأَظُنُّهَا لَوْ تَكَلَّمَتْ تَصَدَّقَتْ، أَفَلَهَا أَجْرٌ إِنْ تَصَدَّقْتُ عَنْهَا؟ قَالَ: نَعَمْ (Ibuku meninggal mendadak... apakah ia dapat pahala jika aku sedekah atas namanya? Nabi: Ya.)" },
+                { source: "Atsar Imam Ahmad", text: "اقْرَءُوا عِنْدَ الْقَبْرِ آيَةَ الْكُرْسِيِّ وَقُلْ هُوَ اللَّهُ أَحَدٌ (Awalnya melarang baca di kubur, lalu meralat: 'Suruh orang itu membaca' setelah dengar atsar Ibn Umar.)" }
+            ],
+            enrichment: {
+                title: "Transfer Hak Spiritual",
+                content: "Ibn Qayyim menganggap pahala ibadah sebagai 'aset spiritual' yang dimiliki pelaku. Karena miliknya, ia berhak mentransfernya kepada entitas lain (mayit). Ini menunjukkan fleksibilitas hukum Islam."
+            }
+        },
+        {
+            id: 'modul5',
+            title: 'Ontologi Ruh & Nafs',
+            topic: 'Masalah 17-21: Hakikat, Definisi, & Sifat',
+            resume: [
+                "**Definisi Hakiki:** Ruh didefinisikan secara ontologis sebagai *Jism Nurani* (tubuh halus dari cahaya/substansi tinggi) yang hidup, bergerak, dan memiliki kehendak.",
+                "**Interpenetration:** Ruh menyatu dengan tubuh fisik secara total, dianalogikan seperti 'air yang mengalir di dalam bunga mawar' atau 'api yang menyatu dalam arang'.",
+                "**Status Makhluk:** Ibn Qayyim menegaskan bahwa Ruh adalah Makhluk (diciptakan/hadits), bukan *Qadim* (azali) dan bukan bagian dari Dzat Allah. Ini membantah paham panteisme dan filsafat emanasi.",
+                "**Sinonimitas:** Ruh dan Nafs pada hakikatnya adalah satu entitas yang sama (tunggal), namun berbeda penamaan berdasarkan fungsi, sifat, dan konteks pembicaraannya.",
+                "**Tiga Wajah Nafs:** Jiwa manusia memiliki tiga kondisi dinamis: *Ammarah* (memerintah buruk), *Lawwamah* (mencela/menyesal), dan *Mutmainnah* (tenang dalam iman).",
+                "**Nafs Ammarah:** Sisi jiwa yang didominasi oleh *syahwat* (keinginan rendah) dan insting hewani, yang selalu mengajak pemiliknya pada penyimpangan.",
+                "**Nafs Lawwamah:** Jiwa yang sadar (*conscience*), yang tidak stabil, sering berubah warna (mood), dan selalu mengkritik pemiliknya saat berbuat dosa atau kurang maksimal beramal.",
+                "**Nafs Mutmainnah:** Puncak evolusi jiwa yang telah tunduk sepenuhnya pada kehendak Allah, merasakan ketenangan (*thuma'ninah*) dalam dzikir dan ketaatan.",
+                "**Kekekalan Nisbi:** Ruh tidak musnah total (*fana*) saat sangkakala kiamat ditiup, melainkan hanya mengalami 'kematian' berupa pingsan (*sa'iq*) atau perpindahan fase.",
+                "**Baqa' al-Ruh:** Ruh diciptakan dengan sifat dasar untuk keabadian (*baqa*)—baik di surga atau neraka—berbeda dengan jasad yang diciptakan untuk hancur menjadi tanah.",
+                "**Penciptaan Awal:** Ruh diciptakan mendahului jasad (berdasarkan tafsir perjanjian *Alastu*), namun baru ditiupkan ke dalam janin pada usia kehamilan 4 bulan.",
+                "**Bukan 'Aradh:** Ibn Qayyim membantah filosof yang menyebut ruh sebagai *'Aradh* (sifat/aksiden seperti warna/bau). Ruh adalah Substansi (Dzat) yang berdiri sendiri (*Qaimun binafsihi*).",
+                "**Pusat Kesadaran:** Hati (*Qalb*) adalah pusat akal dan kesadaran ruh, sedangkan otak adalah alat pemroses atau instrumennya.",
+                "**Bentuk Ruh:** Ruh memiliki bentuk, rupa, tangan, kaki, dan mata yang menyerupai jasad fisiknya. Inilah sebabnya kita bisa mengenali wajah orang yang sudah meninggal dalam mimpi.",
+                "**Berat Jenis:** Ruh orang mukmin bersifat ringan dan cenderung naik ke atas (langit), sedangkan ruh orang kafir bersifat berat dan tertahan jatuh ke bumi.",
+                "**Warna & Cahaya:** Ruh memiliki warna dan intensitas cahaya yang berbeda-beda tergantung pada tingkat keimanan dan amal salehnya.",
+                "**Proses Pencabutan:** Saat sakaratul maut, ruh mukmin keluar dengan mudah bagaikan air menetes dari mulut teko, sedangkan ruh kafir dicabut paksa seperti duri ditarik dari kain basah.",
+                "**Pandangan Mata:** Fenomena mata mayit yang terbelalak ke atas saat wafat adalah karena mata fisik mengikuti arah naiknya ruh yang sedang dicabut malaikat.",
+                "**Akal Ruh:** Ruh memiliki akal dan pemahaman yang inheren, bahkan kemampuannya meningkat setelah terlepas dari keterbatasan otak fisik.",
+                "**Dualisme Interaksionis:** Pandangan Ibn Qayyim adalah Dualisme Interaksionis; manusia adalah gabungan dari Ruh (Pengendara) dan Jasad (Kendaraan). Kematian hanyalah rusaknya kendaraan, bukan musnahnya pengendara."
+            ],
+            quotes: [
+                { arabic: 'الرُّوحَ هِيَ النَّفْسُ، وَهُمَا مَتَرَادِفَانِ فِي الْمَعْنَى', meaning: 'Ruh adalah Nafs, keduanya sinonim secara makna, namun beda konteks.' },
+                { arabic: 'أَنَّ الرُّوحَ جِسْمٌ مُخَالِفٌ بِالْمَاهِيَّةِ... وَهُوَ جِسْمٌ نُورَانِيٌّ عُلْوِيٌّ', meaning: 'Ruh adalah substansi cahaya tinggi yang berbeda esensinya dengan tubuh fisik.' },
+                { arabic: 'فَهِيَ نَفْسٌ وَاحِدَةٌ تَكُونُ أَمَّارَةً، ثُمَّ لَوَّامَةً، ثُمَّ مُطْمَئِنَّةً', meaning: 'Ia satu jiwa yang sama, namun bisa berubah kondisi (Ammarah, Lawwamah, Mutmainnah).' },
+                { arabic: 'النَّفْسُ اللوَّامَةُ: هِيَ الَّتِي لَا تَثْبُتُ عَلَى حَالٍ وَاحِدَةٍ', meaning: 'Nafs Lawwamah tidak tetap satu keadaan... berubah warna setiap waktu (fluktuasi).' },
+                { arabic: 'قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي... لَيْسَ الْمُرَادُ بِهِ أَنَّهَا قَدِيمَةٌ', meaning: 'Ayat Ruh min Amri Rabbi tidak bermakna ruh itu Qadim/Azali.' }
+            ],
+            dalil: [
+                { source: "QS. Al-Fajr: 27", text: "يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ (Wahai jiwa yang tenang (Mutmainnah)...)" },
+                { source: "QS. Yusuf: 53", text: "وَمَا أُبَرِّئُ نَفْسِي ۚ إِنَّ النَّفْسَ لَأَمَّارَةٌ بِالسُّوءِ (Sesungguhnya nafsu itu selalu menyuruh kepada kejahatan (Ammarah).)" },
+                { source: "Hadis Muslim", text: "إِنَّ الرُّوحَ إِذَا قُبِضَ تَبِعَهُ الْبَصَرُ (Sesungguhnya ruh itu jika dicabut, maka pandangan mata akan mengikutinya (bukti ruh objek bergerak).)" },
+                { source: "Atsar Ibn Abbas", text: "Penciptaan ruh manusia sebelum jasad saat perjanjian Alastu." }
+            ],
+            enrichment: {
+                title: "Dualisme Substansi",
+                content: "Ibn Qayyim penganut Dualisme (ruh & jasad beda entitas), menolak Materialisme. Struktur Nafs Ammarah (Id), Lawwamah (Ego/Superego), dan Mutmainnah memiliki kemiripan dengan psikoanalisis Freud namun ditambah dimensi ilahiyah."
+            }
+        }
+    ];
+
+    // 3. 50 SOAL LENGKAP
+    const quizQuestions = [
+        // Bagian 1: Interaksi (1-10)
+        { q: "Menurut Ibn Qayyim, apakah mayit mendengar salam peziarah?", options: ["Tidak sama sekali", "Hanya hari Jumat", "Ya, mendengar dan mengetahui", "Hanya para Nabi"], correct: 2, rationale: "Ibn Qayyim menegaskan mayit mendengar dan mengetahui (Masalah 1)." },
+        { q: "Apa dalil utama mayit mendengar langkah kaki?", options: ["Logika Aristoteles", "Hadis suara sandal pengantar jenazah", "Mimpi tabiin", "Pendapat Syafi'i"], correct: 1, rationale: "Hadis Nabi SAW tentang mayit mendengar 'Qar'a Ni'al' (suara sandal) pengantar jenazah." },
+        { q: "Kapan waktu paling utama ruh mengetahui ziarah menurut atsar?", options: ["Senin pagi", "Jumat dan hari sebelum/sesudahnya", "Lailatul Qadar", "Idul Fitri"], correct: 1, rationale: "Atsar menyebutkan kekhususan hari Jumat, Kamis sore, dan Sabtu pagi." },
+        { q: "Apa makna 'Zair' (Peziarah) yang jadi argumen Ibn Qayyim?", options: ["Melihat batu", "Mengunjungi pihak yang sadar kehadirannya", "Jalan-jalan", "Berdoa sendiri"], correct: 1, rationale: "Kata 'Zair' menyiratkan adanya kesadaran pihak yang dikunjungi (Mazur)." },
+        { q: "Kenapa Ruh Mu'adzabah (disiksa) tidak saling berkunjung?", options: ["Dipenjara di Sijjin", "Sibuk dengan siksaan", "Dilarang Allah", "Tidak punya kaki"], correct: 1, rationale: "Mereka 'Masyghul' (sibuk) dengan azab sehingga tak sempat berkunjung." },
+        { q: "Di mana ruh mukmin bertemu?", options: ["Di kubur", "Ruh bebas (muna'amah) bertemu & bertanya", "Sumur Zamzam", "Langit pertama"], correct: 1, rationale: "Ruh yang muna'amah (diberi nikmat) dilepaskan (Mursalah) untuk bertemu." },
+        { q: "Apakah mimpi bertemu orang mati bisa dipercaya?", options: ["Tidak, halusinasi", "Bisa, jika Ru'ya Shadiqah", "Hanya mimpi Nabi", "Gangguan jin"], correct: 1, rationale: "Bisa, jika itu mimpi benar (Ru'ya Shadiqah), bukan permainan setan." },
+        { q: "Apa beda Wafat Kubra dan Sughra?", options: ["Sama saja", "Tidur: ruh lepas sebagian, Mati: lepas total", "Tidur: mati hati", "Mati: tidur panjang"], correct: 1, rationale: "Wafat Sughra (Tidur) hanya pelepasan parsial, masih ada koneksi." },
+        { q: "Ruh orang hidup dan mati bertemu di?", options: ["Alam nyata", "Alam tidur/mimpi", "Padang Mahsyar", "Lembah Barhut"], correct: 1, rationale: "Bertemu di alam tidur (Mimpi) di alam Malakut." },
+        { q: "Dasar bantahan Ibn Qayyim terhadap pengingkar pertemuan arwah?", options: ["Filsafat Yunani", "QS Az-Zumar: 42 & empiris mimpi", "Mitologi", "Logika"], correct: 1, rationale: "Dalil utamanya adalah Surah Az-Zumar ayat 42." },
+        
+        // Bagian 2: Kematian & Barzakh (11-20)
+        { q: "Apakah ruh mati saat jasad mati?", options: ["Ya, hancur", "Tidak, berpisah & pindah alam", "Jadi energi murni", "Reinkarnasi"], correct: 1, rationale: "Ruh tidak fana, hanya berpisah (mufaraqah) dari jasad." },
+        { q: "Apa itu Barzakh?", options: ["Kiamat", "Surga", "Dinding pemisah dunia-akhirat", "Neraka"], correct: 2, rationale: "Barzakh secara bahasa adalah dinding/sekat pemisah." },
+        { q: "Di mana lokasi ruh mukmin (pendapat terkuat)?", options: ["Sumur Zamzam", "Illiyyin, tapi koneksi ke jasad", "Jabiya", "Terompet Israfil"], correct: 1, rationale: "Di Illiyyin (tempat tinggi) namun punya Ta'alluq (koneksi) ke jasad." },
+        { q: "Di mana lokasi ruh kafir?", options: ["Udara bebas", "Sijjin (bumi terbawah)", "Sumur Barhut fisik", "Bawah Arsy"], correct: 1, rationale: "Di Sijjin, tempat yang sempit dan rendah." },
+        { q: "Azab kubur terjadi pada?", options: ["Hanya ruh", "Hanya jasad", "Ruh dan jasad (meski hancur)", "Imajinasi"], correct: 2, rationale: "Menimpa keduanya. Allah menyatukan partikel jasad untuk azab." },
+        { q: "Jawaban untuk ateis yang tak lihat api kubur?", options: ["Api padam", "Api barzakh beda hukum fisika/dimensi", "Ateis buta", "Metafora"], correct: 1, rationale: "Api Barzakh bukan api duniawi, beda dimensi hukum alam." },
+        { q: "Makna 'Ma'isyatan Dhanka' (QS Thaha: 124)?", options: ["Kemiskinan", "Azab kubur", "Sakit keras", "Kebangkrutan"], correct: 1, rationale: "Tafsir mayoritas ulama adalah Azab Kubur." },
+        { q: "Pertanyaan Munkar Nakir berlaku untuk?", options: ["Muslim saja", "Muslim & umat terdahulu", "Tidak ada", "Orang Arab"], correct: 1, rationale: "Pendapat terkuat berlaku untuk umat ini dan terdahulu." },
+        { q: "Siapa yang selamat dari fitnah kubur?", options: ["Orang kaya", "Syahid, Murabit, Wafat Jumat", "Penyair", "Pejabat"], correct: 1, rationale: "Pengecualian khusus bagi Syuhada dan penjaga perbatasan." },
+        { q: "Apakah anak kecil ditanya di kubur?", options: ["Ya", "Tidak (belum mukallaf)", "Ya, mudah", "Jadi burung"], correct: 1, rationale: "Tidak, karena belum mukallaf (dibebani syariat)." },
+
+        // Bagian 3: Fiqih Hadiah (21-30)
+        { q: "Ibadah apa yang pahalanya sampai ke mayit?", options: ["Hanya doa", "Hanya haji", "Semua (Doa, Sedekah, Qur'an) jika niat", "Tidak ada"], correct: 2, rationale: "Semua ibadah badaniyah dan maliyah sampai jika diniatkan." },
+        { q: "Pandangan Imam Ahmad tentang baca Qur'an di kubur?", options: ["Haram", "Awal larang, lalu boleh (rujuk atsar)", "Wajib", "Makruh"], correct: 1, rationale: "Beliau meralat pendapatnya setelah mendengar atsar Ibn Umar." },
+        { q: "Dalil Qiyas utama kirim pahala?", options: ["Jual beli", "Haji & Puasa (Niabah)", "Hadiah barang", "Pernikahan"], correct: 1, rationale: "Qiyas dengan Haji dan Puasa yang dibolehkan Nabi." },
+        { q: "Kenapa ibadah fisik bisa sampai?", options: ["Fisik kuat", "Hak spiritual pelaku untuk dihadiahkan", "Mayit dengar", "Malaikat bawa"], correct: 1, rationale: "Pahala adalah hak milik hamba, ia boleh memberikannya." },
+        { q: "Syarat utama pahala sampai?", options: ["Dibayar", "Niat menghadiahkan", "Di kuburan", "Suara keras"], correct: 1, rationale: "Niat (Innamal a'malu bin niat)." },
+        { q: "Mana lebih utama: Sedekah atau Puasa untuk mayit?", options: ["Puasa", "Sedekah (manfaat meluas)", "Sama", "Shalat"], correct: 1, rationale: "Sedekah lebih utama karena manfaatnya transitif (meluas)." },
+        { q: "Hukum menyewa orang baca Qur'an?", options: ["Boleh", "Tidak sah (ibadah tak boleh dijual)", "Sunnah", "Wajib"], correct: 1, rationale: "Ibadah batal pahalanya jika dijualbelikan (tidak ikhlas)." },
+        { q: "Apakah mayit tahu pengirim hadiah?", options: ["Tidak", "Tahu dan gembira", "Tahu tapi tak peduli", "Hanya kerabat"], correct: 1, rationale: "Mayit tahu dan bergembira." },
+        { q: "Apakah doa orang lain manfaat?", options: ["Tidak", "Ya (Ijma' & QS Al-Hasyr)", "Hanya anak", "Hanya Nabi"], correct: 1, rationale: "Ijma' ulama bahwa doa bermanfaat." },
+        { q: "Makna 'Terputus amalnya'?", options: ["Tak terima pahala", "Tak bisa tambah amal sendiri", "Dilupakan", "Hilang catatan"], correct: 1, rationale: "Amal sendiri putus, tapi kiriman orang lain tidak." },
+
+        // Bagian 4: Ontologi Ruh (31-40)
+        { q: "Apakah Ruh dan Nafs sama?", options: ["Beda total", "Sama esensi, beda konteks", "Malaikat vs Setan", "Darah vs Udara"], correct: 1, rationale: "Satu entitas, beda penyebutan sifat." },
+        { q: "Status Ruh: Qadim atau Makhluk?", options: ["Qadim", "Makhluk (diciptakan)", "Tak tahu", "Evolusi"], correct: 1, rationale: "Ruh adalah makhluk, bukan sifat Allah." },
+        { q: "Kapan ruh diciptakan?", options: ["Bersama jasad", "Sebelum jasad", "Setelah mati", "Saat baligh"], correct: 1, rationale: "Sebelum jasad (Perjanjian Alastu)." },
+        { q: "Definisi Ruh menurut Ibn Qayyim?", options: ["Aksiden", "Jism Nurani (tubuh cahaya halus)", "Darah hitam", "Abstrak"], correct: 1, rationale: "Tubuh halus (Jism Lathif/Nurani) yang menyatu dengan fisik." },
+        { q: "Nafs Ammarah adalah?", options: ["Tenang", "Menyuruh keburukan", "Menyesal", "Ragu"], correct: 1, rationale: "Jiwa yang menyuruh keburukan (QS Yusuf: 53)." },
+        { q: "Nafs Lawwamah adalah?", options: ["Jahat", "Mencela/Menyesal (Konflik)", "Suci", "Malaikat"], correct: 1, rationale: "Jiwa yang mencela/menyesal (QS Al-Qiyamah: 2)." },
+        { q: "Nafs Mutmainnah adalah?", options: ["Tidur", "Tenang dalam iman", "Malas", "Marah"], correct: 1, rationale: "Jiwa yang tenang (QS Al-Fajr: 27)." },
+        { q: "Apakah ruh musnah saat sangkakala?", options: ["Ya", "Tidak (pingsan/tetap ada)", "Jadi batu", "Jadi tanah"], correct: 1, rationale: "Ruh diciptakan untuk Baqa' (abadi), hanya pingsan." },
+        { q: "Ibn Qayyim membantah filosof yang sebut ruh sebagai?", options: ["Substansi", "'Aradh (Sifat/Aksiden)", "Cahaya", "Makhluk"], correct: 1, rationale: "Filosof anggap ruh hanya 'Aradh (sifat), Ibn Qayyim anggap Dzat." },
+        { q: "Apakah ruh punya bentuk?", options: ["Tidak", "Ya, sesuai dirinya", "Bulat", "Angin"], correct: 1, rationale: "Punya bentuk, rupa, dan bisa dilihat saat keluar." },
+
+        // Bagian 5: Umum & Sejarah (41-50)
+        { q: "Guru utama Ibn Qayyim?", options: ["Ghazali", "Ibn Taymiyyah", "Ibn Arabi", "Suyuthi"], correct: 1, rationale: "Syaikhul Islam Ibn Taymiyyah." },
+        { q: "Kitab ini membantah kelompok?", options: ["Fiqih", "Filosof & Zindiq", "Ahli Hadis", "Sejarawan"], correct: 1, rationale: "Membantah filosof yang mengingkari kebangkitan jasad." },
+        { q: "Metode Ibn Qayyim?", options: ["Rasional", "Mimpi", "Naqli, Aqli & Empiris", "Mistik"], correct: 2, rationale: "Menggabungkan Wahyu, Logika, dan Pengalaman." },
+        { q: "Status hadis talqin?", options: ["Shahih", "Palsu", "Dhaif tapi diamalkan Salaf Syam", "Mutawatir"], correct: 2, rationale: "Dhaif, tapi diperkuat praktik penduduk Syam/Salaf." },
+        { q: "Keunikan kitab ini?", options: ["Fiqih saja", "Banyak kutip mimpi (validasi)", "Bahasa Persia", "Tipis"], correct: 1, rationale: "Unik karena validasi argumen teologis menggunakan mimpi." },
+        { q: "Mendengar siksa kubur?", options: ["Mustahil", "Mungkin (pengecualian/hewan)", "Semua bisa", "Hanya Nabi"], correct: 1, rationale: "Nabi dan Hewan bisa dengar, manusia umumnya tidak." },
+        { q: "Himpitan kubur (Dhammatul Qabr)?", options: ["Semua kena", "Bahkan Saad bin Muadz kena (dekapan)", "Hanya kafir", "Tidak ada"], correct: 1, rationale: "Semua kena, termasuk orang shaleh (Saad bin Muadz)." },
+        { q: "Posisi shalat/puasa di kubur?", options: ["Hilang", "Jadi pelindung (kepala/kanan/kiri)", "Beban", "Cahaya"], correct: 1, rationale: "Amal menjelma menjadi penjaga di sisi-sisi mayit." },
+        { q: "Ruh kembali ke jasad saat ditanya?", options: ["Tidak", "Ya (re-attachment khusus)", "Setengah", "Di mulut"], correct: 1, rationale: "Dikembalikan secara khusus (barzakhiyah) untuk menjawab." },
+        { q: "Inti ajaran Kitab Ar-Ruh?", options: ["Kematian akhir", "Kematian fase transisi menuju sadar", "Reinkarnasi", "Hantu"], correct: 1, rationale: "Kematian adalah transisi menuju kehidupan yang lebih sadar." }
+    ];
+
+    // --- RENDER LOGIC ---
+
+    // Simple Score Tracker
+    let currentScore = 0;
+    
+    function navTo(pageId) {
+        const contentArea = document.getElementById('content-area');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        
+        // Mobile Toggle
+        sidebar.classList.add('-translate-x-full');
+        sidebar.classList.remove('translate-x-0');
+        overlay.classList.add('hidden');
+
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        const btn = document.getElementById('btn-' + pageId);
+        if(btn) btn.classList.add('active');
+
+        if(pageId === 'quiz') {
+            renderQuiz();
+        } else {
+            const textMod = textModules.find(m => m.id === pageId);
+            if(textMod) renderTextContent(textMod);
+            else {
+                const courseMod = courseData.find(c => c.id === pageId);
+                if(courseMod) renderModuleContent(courseMod);
+            }
+        }
+        updateProgress(pageId);
+    }
+
+    function renderTextContent(data) {
+        document.getElementById('content-area').innerHTML = `<div class="slide-up">${data.content}</div>`;
+        window.scrollTo(0,0);
+    }
+
+    function renderModuleContent(data) {
+        const html = `
+            <div class="slide-up">
+                <div class="text-center mb-10">
+                    <span class="text-amber-600 font-bold tracking-widest text-xs uppercase block mb-2">Modul Pembelajaran</span>
+                    <h2 class="text-3xl md:text-4xl heading-font text-slate-800">${data.title}</h2>
+                    <p class="text-slate-500 mt-2 font-light italic">"${data.topic}"</p>
+                </div>
+
+                <!-- Resume Section -->
+                <div class="glass-card p-0 rounded-xl overflow-hidden mb-8 border-t-4 border-t-blue-800">
+                    <div class="bg-slate-50 p-4 border-b border-slate-200 flex items-center justify-between">
+                        <span class="font-bold text-slate-700 flex items-center gap-2">
+                            <i class="fas fa-book-reader text-blue-800"></i> Resume Materi
+                        </span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wide">20 Poin Kunci</span>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <ul class="space-y-4">
+                            ${data.resume.map(point => {
+                                const formattedPoint = point.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900">$1</strong>');
+                                return `
+                                <li class="flex items-start gap-4 group">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500 mt-2 shrink-0 group-hover:scale-125 transition-transform"></span>
+                                    <p class="text-slate-600 leading-relaxed text-sm md:text-base">${formattedPoint}</p>
+                                </li>`;
+                            }).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-8 mb-8">
+                    <!-- Dalil Section (Full Width) -->
+                    <div class="glass-card p-6 rounded-xl border-l-4 border-l-amber-600 w-full">
+                        <h3 class="font-bold text-slate-800 mb-4 heading-font flex items-center gap-2">
+                            <i class="fas fa-quran text-amber-600"></i> Dalil Naqli
+                        </h3>
+                        <div class="space-y-4">
+                            ${data.dalil.map(d => `
+                                <div class="bg-amber-50 p-4 rounded-lg border border-amber-100 hover:border-amber-300 transition-colors">
+                                    <span class="text-xs font-bold text-amber-800 uppercase tracking-wide block mb-2">${d.source}</span>
+                                    <p class="arabic-text text-xl text-right text-slate-800 mb-2 leading-loose" dir="rtl">${d.text.split('(')[0]}</p>
+                                    <p class="text-sm text-slate-600 italic border-t border-amber-200 pt-2 mt-2">${d.text.split('(')[1] ? '(' + d.text.split('(')[1] : ''}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Quotes Section (Full Width) -->
+                    <div class="bg-slate-900 rounded-xl p-6 text-slate-200 quote-box relative overflow-hidden shadow-xl w-full">
+                        <h3 class="font-bold text-amber-500 mb-4 heading-font relative z-10 flex items-center gap-2">
+                            <i class="fas fa-pen-nib"></i> Kalam Ibn Qayyim
+                        </h3>
+                        <div class="space-y-6 relative z-10">
+                            ${data.quotes.map(q => `
+                                <div class="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+                                    <p class="arabic-text text-xl text-amber-100 text-right leading-loose mb-3">${q.arabic}</p>
+                                    <p class="text-sm text-slate-300 italic border-t border-slate-600 pt-2">"${q.meaning}"</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enrichment -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-100 flex gap-4 items-start shadow-sm">
+                    <div class="w-10 h-10 rounded-full bg-blue-200 text-blue-800 flex items-center justify-center shrink-0">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-900 heading-font mb-1">${data.enrichment.title}</h4>
+                        <p class="text-sm text-blue-800 leading-relaxed">${data.enrichment.content}</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-between mt-8 pt-6 border-t border-slate-200">
+                     <button class="text-slate-400 text-sm font-bold uppercase tracking-wide cursor-not-allowed">Previous</button>
+                     <button onclick="navTo('quiz')" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2 rounded shadow-lg text-sm font-bold uppercase tracking-wide transition-all transform hover:-translate-y-1">
+                        Ke Ujian Akhir <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        document.getElementById('content-area').innerHTML = html;
+        window.scrollTo(0,0);
+    }
+
+    function renderQuiz() {
+        // Reset score when rendering quiz
+        currentScore = 0;
+        
+        const html = `
+            <div class="slide-up">
+                <div class="text-center mb-10">
+                    <span class="text-amber-600 font-bold tracking-widest text-xs uppercase block mb-2">Evaluasi Akhir</span>
+                    <h2 class="text-3xl md:text-4xl heading-font text-slate-800">Ujian Komprehensif (50 Soal)</h2>
+                    <p class="text-slate-500 mt-2 font-light">Mode Interaktif: Umpan Balik Langsung</p>
+                </div>
+
+                <div class="space-y-6">
+                    ${quizQuestions.map((q, idx) => `
+                        <div class="glass-card p-6 rounded-xl border-l-4 border-l-slate-300 transition-all duration-300 hover:shadow-md" id="q-card-${idx}">
+                            <div class="flex gap-4 mb-4">
+                                <span class="text-2xl font-serif text-slate-300 font-bold">#${idx + 1}</span>
+                                <h3 class="text-lg font-bold text-slate-800 pt-1">${q.q}</h3>
+                            </div>
+                            
+                            <div class="space-y-2 pl-0 md:pl-10">
+                                ${q.options.map((opt, optIdx) => `
+                                    <button onclick="checkAnswer(${idx}, ${optIdx})" 
+                                            id="btn-${idx}-${optIdx}"
+                                            class="option-card w-full text-left p-3 rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 text-sm relative transition-all group">
+                                        <span class="inline-block w-6 font-bold text-slate-400 group-hover:text-blue-600">${String.fromCharCode(97 + optIdx)}.</span> ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+
+                            <div id="feedback-${idx}" class="hidden mt-4 ml-0 md:ml-10 slide-up bg-slate-50 p-4 rounded-lg border border-slate-200 text-sm">
+                                <div id="feedback-header-${idx}" class="font-bold mb-1"></div>
+                                <p class="text-slate-600"><span class="font-serif font-bold text-slate-800">Penjelasan:</span> ${q.rationale}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <!-- Finish Button Section -->
+                <div class="mt-12 mb-20 text-center">
+                    <button onclick="finishQuiz()" class="bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 px-10 rounded-full shadow-xl transition-transform transform hover:-translate-y-1 text-lg">
+                        Selesai & Lihat Hasil Akhir
+                    </button>
+                    
+                    <!-- Result Container (Hidden Initially) -->
+                    <div id="final-result" class="hidden mt-8 max-w-2xl mx-auto slide-up">
+                        <div class="glass-card p-8 rounded-xl border-t-4 border-t-amber-500">
+                            <h3 class="text-2xl font-bold text-slate-800 heading-font mb-4">Hasil Ujian Anda</h3>
+                            <div class="text-6xl font-bold text-amber-600 mb-2" id="score-percent">0%</div>
+                            <div class="text-slate-500 text-sm uppercase tracking-widest mb-6">Skor Akhir</div>
+                            <p class="text-lg text-slate-700 leading-relaxed italic" id="score-message"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('content-area').innerHTML = html;
+        window.scrollTo(0,0);
+    }
+
+    window.checkAnswer = function(qIdx, selectedOptIdx) {
+        const question = quizQuestions[qIdx];
+        const isCorrect = (selectedOptIdx === question.correct);
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const feedbackDiv = document.getElementById(`feedback-${qIdx}`);
+        const feedbackHeader = document.getElementById(`feedback-header-${qIdx}`);
+
+        // Disable buttons
+        question.options.forEach((_, idx) => {
+            const btn = document.getElementById(`btn-${qIdx}-${idx}`);
+            btn.disabled = true;
+            btn.classList.add('cursor-not-allowed', 'opacity-70');
+            if(idx === question.correct) {
+                btn.classList.add('selected-correct');
+                btn.classList.remove('opacity-70');
+            }
+        });
+
+        const selectedBtn = document.getElementById(`btn-${qIdx}-${selectedOptIdx}`);
+        
+        if (isCorrect) {
+            currentScore++; // Increment Score
+            card.classList.replace('border-l-slate-300', 'border-l-green-500');
+            feedbackHeader.innerHTML = '<span class="text-green-700"><i class="fas fa-check-circle"></i> Benar!</span>';
+            feedbackDiv.classList.add('bg-green-50', 'border-green-100');
+        } else {
+            selectedBtn.classList.add('selected-wrong');
+            selectedBtn.classList.remove('opacity-70');
+            card.classList.replace('border-l-slate-300', 'border-l-red-500');
+            feedbackHeader.innerHTML = '<span class="text-red-700"><i class="fas fa-times-circle"></i> Kurang Tepat.</span>';
+            feedbackDiv.classList.add('bg-red-50', 'border-red-100');
+        }
+        feedbackDiv.classList.remove('hidden');
+    };
+
+    window.finishQuiz = function() {
+        const totalQuestions = quizQuestions.length;
+        const percentage = Math.round((currentScore / totalQuestions) * 100);
+        const resultContainer = document.getElementById('final-result');
+        const scoreDisplay = document.getElementById('score-percent');
+        const messageDisplay = document.getElementById('score-message');
+
+        scoreDisplay.innerText = `${percentage}%`;
+        
+        if (percentage > 80) {
+            messageDisplay.innerHTML = `<span class="text-green-700 font-bold block mb-2">Masya Allah! Mumtaz.</span> Pembaca sudah memahami sebagian besar isi kitab ini dengan sangat baik.`;
+        } else {
+            messageDisplay.innerHTML = `<span class="text-amber-700 font-bold block mb-2">Teruslah Belajar.</span> Pembaca agar memahami kembali isi kitab untuk memperkuat pemahaman.`;
+        }
+
+        resultContainer.classList.remove('hidden');
+        resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        if(sidebar.classList.contains('-translate-x-full')) {
+            sidebar.classList.remove('-translate-x-full');
+            sidebar.classList.add('translate-x-0');
+            overlay.classList.remove('hidden');
+        } else {
+            sidebar.classList.add('-translate-x-full');
+            sidebar.classList.remove('translate-x-0');
+            overlay.classList.add('hidden');
+        }
+    }
+
+    function updateProgress(pageId) {
+        const map = { 'intro': 10, 'bio': 20, 'modul1': 35, 'modul2': 50, 'modul3': 65, 'modul4': 80, 'modul5': 90, 'quiz': 100 };
+        document.getElementById('progress-bar').style.width = (map[pageId] || 0) + '%';
+        document.getElementById('progress-text').innerText = (map[pageId] || 0) + '%';
+    }
+
+    window.onload = function() { navTo('intro'); }
+</script>
+</body>
+</html>
